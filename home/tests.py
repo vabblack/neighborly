@@ -21,6 +21,10 @@ class LandingPageTests(TestCase):
         self.assertContains(response, 'id="quick-finder-dialog"')
         self.assertContains(response, 'data-board-filter="offer"')
 
+    def test_vercel_host_header_is_allowed(self):
+        response = self.client.get(reverse("home:index"), HTTP_HOST="neighborly-one-chi.vercel.app")
+        self.assertEqual(response.status_code, 200)
+
 
 class MemberFlowTests(TestCase):
     def setUp(self):
