@@ -2,19 +2,6 @@
   .app-main {
     min-height: calc(100dvh - 180px);
     position: relative;
-    z-index: 1;
-  }
-
-  /* Subtle ambient glow behind portal & auth pages so glassmorphism refracts depth */
-  .app-main::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -2;
-    pointer-events: none;
-    background:
-      radial-gradient(ellipse 52% 40% at 18% 12%, rgba(232, 153, 107, 0.1), transparent 62%),
-      radial-gradient(ellipse 48% 38% at 84% 20%, rgba(94, 234, 212, 0.08), transparent 60%);
   }
 
   .eyebrow-pill {
