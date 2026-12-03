@@ -1,0 +1,18 @@
+{% extends "home/base.html" %}
+{% block title %}Awaiting approval{% endblock %}
+{% block content %}
+<section class="container state-layout">
+  <div class="lx-field state-banner" data-field="glacier" data-salt="pending-banner" data-live="true" data-track="true">
+    <span class="lx-pill" style="background: rgba(12,15,19,0.56); color: #fff; border-color: rgba(255,255,255,0.16);">Status · Pending review</span>
+  </div>
+  <div class="glass-panel-strong state-card border-beam">
+    <h1>Your account is<br><em>awaiting approval.</em></h1>
+    <p>Thanks for joining, {{ user.first_name|default:user.username }}. An administrator reviews new accounts before members can browse or post services.</p>
+    <div class="status-steps">
+      <strong>What happens next</strong>
+      <p>Check this page again later. Once approved, your next login takes you directly to the member dashboard, where you can browse offers and requests or create your first post.</p>
+    </div>
+    <a class="text-link" href="{% url 'home:index' %}">Back to the homepage →</a>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,67 @@
+{% extends "home/base.html" %}
+{% block title %}Member dashboard{% endblock %}
+{% block content %}
+<section class="container">
+  <div class="lx-field portal-banner border-beam" data-field="copper" data-salt="member-dash" data-live="true" data-track="true">
+    <div>
+      <span class="lx-pill" style="background: rgba(12,15,19,0.58); color:#fff; border-color: rgba(255,255,255,0.18);">Approved member · {{ user.member_profile.neighborhood }}</span>
+      <h1>Welcome to<br><em>{{ user.member_profile.neighborhood }}, {{ user.first_name|default:user.username }}.</em></h1>
+      <p>Your account is approved. Browse what neighbours offer or need, post a request, or share a household skill of your own.</p>
+    </div>
+    <div class="page-actions" style="margin-top:0;">
+      <a class="lx-btn lx-btn-light" href="{% url 'home:request_create' %}">Post a request →</a>
+      <a class="lx-btn lx-btn-soft" href="{% url 'home:offer_create' %}">Share an offer</a>
+    </div>
+  </div>
+</section>
+
+<section class="container dashboard-grid">
+  <div class="dashboard-stat-card border-beam">
+    <span class="dashboard-number">{{ open_count }}</span>
+    <span class="dashboard-label">Your open requests</span>
+  </div>
+  <div class="dashboard-board-card">
+    <h2>See what’s on the cooperative board.</h2>
+    <p>Service offers show what verified neighbours can help with. Requests show where a neighbour nearby needs a hand.</p>
+    <div class="band-links">
+      <a class="text-link" href="{% url 'home:services' %}">Browse service offers →</a>
+      <a class="text-link" href="{% url 'home:requests' %}">Browse requests →</a>
+    </div>
+  </div>
+</section>
+
+<section class="container" aria-label="Quick guild browse">
+  <div class="guild-quick-grid">
+    <a class="guild-quick-tile" href="{% url 'home:services' %}?category=home"><span>01</span><strong>Home &amp; repairs</strong></a>
+    <a class="guild-quick-tile" href="{% url 'home:services' %}?category=garden"><span>02</span><strong>Garden &amp; outdoors</strong></a>
+    <a class="guild-quick-tile" href="{% url 'home:services' %}?category=errands"><span>03</span><strong>Errands &amp; rides</strong></a>
+    <a class="guild-quick-tile" href="{% url 'home:services' %}?category=digital"><span>04</span><strong>Digital &amp; devices</strong></a>
+    <a class="guild-quick-tile" href="{% url 'home:services' %}?category=care"><span>05</span><strong>Care &amp; connection</strong></a>
+  </div>
+</section>
+
+<section class="container recent-section">
+  <div class="recent-card">
+    <h2>Your recent offers</h2>
+    {% for offer in offerings %}
+      <div class="mini-row">
+        <strong>{{ offer.title }}</strong>
+        <span>{{ offer.get_category_display }}</span>
+      </div>
+    {% empty %}
+      <p>You haven’t offered a service yet. <a href="{% url 'home:offer_create' %}">Share what you can do.</a></p>
+    {% endfor %}
+  </div>
+  <div class="recent-card">
+    <h2>Your recent requests</h2>
+    {% for item in requests %}
+      <div class="mini-row">
+        <strong>{{ item.title }}</strong>
+        <span>{{ item.get_status_display }}</span>
+      </div>
+    {% empty %}
+      <p>No requests yet. <a href="{% url 'home:request_create' %}">Ask for help.</a></p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

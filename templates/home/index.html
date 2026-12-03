@@ -1,0 +1,448 @@
+{% extends "home/base.html" %}
+{% block title %}Cooperative household &amp; community services{% endblock %}
+{% block content %}
+  <section class="container lx-hero" aria-labelledby="hero-title">
+    <span class="lx-pill">Cooperative gig services · Built for Indian neighbourhoods</span>
+    <h1 id="hero-title" class="lx-h1">Good things<br>happen <em>next door.</em></h1>
+    <p class="lx-lede">Neighborly is a cooperative place for household and community services. Ask for a hand, share what you can do, and keep practical help close to home—zero commission cuts.</p>
+    <div class="lx-actions">
+      <a class="lx-btn" href="{% url 'home:signup' %}">Create an account</a>
+      <a class="lx-btn lx-btn-soft" href="#services">See what neighbors share</a>
+      <a class="lx-btn lx-btn-soft" href="{% url 'home:login' %}">Quick demo login</a>
+    </div>
+
+    <div class="hero-guild-pills" aria-label="Jump to service guilds">
+      <a class="hero-guild-chip" href="#services" data-pick-svc="0"><i></i><span>Home &amp; repairs</span></a>
+      <a class="hero-guild-chip" href="#services" data-pick-svc="1"><i></i><span>Garden &amp; balcony</span></a>
+      <a class="hero-guild-chip" href="#services" data-pick-svc="2"><i></i><span>Errands &amp; rides</span></a>
+      <a class="hero-guild-chip" href="#services" data-pick-svc="3"><i></i><span>Digital &amp; Wi-Fi</span></a>
+      <a class="hero-guild-chip" href="#services" data-pick-svc="4"><i></i><span>Care &amp; pets</span></a>
+    </div>
+
+    <div class="trust-hero-card border-beam" aria-label="Cooperative trust metrics">
+      <div class="trust-metric">
+        <strong>0% Fees</strong>
+        <span>Direct neighbour-to-neighbour aid without middleman cuts</span>
+      </div>
+      <div class="trust-metric">
+        <strong>5 Guilds</strong>
+        <span>Home repairs, garden, errands, tech &amp; elder care</span>
+      </div>
+      <div class="trust-metric">
+        <strong>Admin-Vetted</strong>
+        <span>Indiranagar, Bandra &amp; Hauz Khas society-safe access</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="container lx-clients" aria-label="Indian gig and community ecosystem">
+    <p class="lx-clients-title">Built for India’s hyperlocal gig &amp; society culture alongside ecosystems like</p>
+    <div class="lx-marquee">
+      <div class="lx-marquee-track" aria-hidden="true">
+        <div class="lx-marquee-set">
+          <span class="lx-lockup"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.5c1.2 4.6 2.4 6.6 6 7.6l4.5 1.1v3.6L18 14.9c-3.6 1-4.8 3-6 7.6-1.2-4.6-2.4-6.6-6-7.6l-4.5-1.1v-3.6L6 9.1c3.6-1 4.8-3 6-7.6Z"/></svg>Urban Company</span>
+          <span class="lx-lockup lx-lockup-serif"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="6" width="18" height="12" rx="3"/></svg>Porter</span>
+          <span class="lx-lockup"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h12l6 6v12H9l-6-6V3Zm6 6v6h6V9H9Z" fill-rule="evenodd"/></svg>MyGate</span>
+          <span class="lx-lockup lx-lockup-serif"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="9"/></svg>NoBrokerHood</span>
+          <span class="lx-lockup"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="13,2 4,14 11,14 10,22 20,10 13,10"/></svg>Zepto</span>
+          <span class="lx-lockup lx-lockup-serif"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="4" width="16" height="16" rx="5"/></svg>Blinkit</span>
+          <span class="lx-lockup"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7-4.5-9-9a5.2 5.2 0 0 1 9-4.7A5.2 5.2 0 0 1 21 12c-2 4.5-9 9-9 9Z"/></svg>Broomees</span>
+          <span class="lx-lockup lx-lockup-serif"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="12,2 22,20 2,20"/></svg>Shadowfax</span>
+        </div>
+        <div class="lx-marquee-set">
+          <span class="lx-lockup"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.5c1.2 4.6 2.4 6.6 6 7.6l4.5 1.1v3.6L18 14.9c-3.6 1-4.8 3-6 7.6-1.2-4.6-2.4-6.6-6-7.6l-4.5-1.1v-3.6L6 9.1c3.6-1 4.8-3 6-7.6Z"/></svg>Urban Company</span>
+          <span class="lx-lockup lx-lockup-serif"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="6" width="18" height="12" rx="3"/></svg>Porter</span>
+          <span class="lx-lockup"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h12l6 6v12H9l-6-6V3Zm6 6v6h6V9H9Z" fill-rule="evenodd"/></svg>MyGate</span>
+          <span class="lx-lockup lx-lockup-serif"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="9"/></svg>NoBrokerHood</span>
+          <span class="lx-lockup"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="13,2 4,14 11,14 10,22 20,10 13,10"/></svg>Zepto</span>
+          <span class="lx-lockup lx-lockup-serif"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="4" width="16" height="16" rx="5"/></svg>Blinkit</span>
+          <span class="lx-lockup"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7-4.5-9-9a5.2 5.2 0 0 1 9-4.7A5.2 5.2 0 0 1 21 12c-2 4.5-9 9-9 9Z"/></svg>Broomees</span>
+          <span class="lx-lockup lx-lockup-serif"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="12,2 22,20 2,20"/></svg>Shadowfax</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container" aria-label="Interactive liquid glass typography">
+    <div
+      class="fluid-stage border-beam"
+      data-fluid-type
+      data-lines="neighborly"
+      data-colors="#0a45ff,#22d3ee,#e8321f,#ff8a1f"
+      data-spill="0.18"
+      data-linger="1.15"
+      data-swirl="1"
+      data-aberration="55"
+    >
+      <canvas aria-hidden="true"></canvas>
+      <span class="fluid-stage-fallback" aria-hidden="true">neighborly</span>
+      <span class="fluid-caption">Move cursor through the liquid-glass letters</span>
+      <h2 class="visually-hidden">Neighborly Cooperative Gig Services</h2>
+    </div>
+  </section>
+
+  <section class="container lx-section lx-section-tight" aria-label="Cooperative highlights">
+    <div class="lx-stats" data-stats-grid>
+      <div class="lx-stat">
+        <span class="lx-num" data-count-target="5">5</span>
+        <p>Household &amp; community service guilds</p>
+      </div>
+      <div class="lx-stat">
+        <span class="lx-num" data-count-target="0" data-suffix="%">0%</span>
+        <p>Platform fees or surge pricing</p>
+      </div>
+      <div class="lx-stat">
+        <span class="lx-num" data-count-target="100" data-suffix="%">100%</span>
+        <p>Accounts vetted by a society/block admin</p>
+      </div>
+      <div class="lx-stat">
+        <span class="lx-num" data-count-target="3">3</span>
+        <p>Simple steps from joining to closing a task</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="container lx-section" id="services" aria-labelledby="services-title">
+    <div class="lx-head">
+      <span class="lx-pill">What neighbors share</span>
+      <h2 id="services-title" class="lx-h2">Everything your street needs.<br>Nothing it doesn’t.</h2>
+    </div>
+
+    <div class="lx-svc" data-svc-root>
+      <div class="lx-svc-tabs" role="tablist" aria-label="Service guilds" aria-orientation="vertical">
+        <button type="button" role="tab" aria-selected="true" tabindex="0" class="lx-svc-tab"
+          data-field="ember"
+          data-flow="Request|Bosch drill|Indiranagar neighbour|Shelf mounted"
+          data-metric="Home &amp; repairs · Avg. 45–90 min"
+          data-points="Teak shelf mounting, hinge tuning, and flat-pack assembly|Borrow drills and ladders instead of waiting on bookings|Practical DIY help from verified neighbours">
+          <span class="lx-svc-n">01</span>
+          <span class="lx-svc-t">
+            <b>Home &amp; repairs</b>
+            <small><span>Small fixes, shared tools, lifting, and practical know-how right in your lane.</span></small>
+          </span>
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </button>
+
+        <button type="button" role="tab" aria-selected="false" tabindex="-1" class="lx-svc-tab"
+          data-field="moss"
+          data-flow="Out of town|Bandra neighbour|Balcony watering|Plants thriving"
+          data-metric="Garden &amp; outdoors · Weekend &amp; seasonal"
+          data-points="Vacation watering for terrace pots and tulsi planters|Shared pruning shears, coco-peat, and compost tips|Keep shared society greenery healthy together">
+          <span class="lx-svc-n">02</span>
+          <span class="lx-svc-t">
+            <b>Garden &amp; outdoors</b>
+            <small><span>Terrace plant care, balcony tending, and greener shared apartment courtyards.</span></small>
+          </span>
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </button>
+
+        <button type="button" role="tab" aria-selected="false" tabindex="-1" class="lx-svc-tab"
+          data-field="copper"
+          data-flow="Post errand|Passing scooter|Apollo Pharmacy|Delivered home"
+          data-metric="Errands &amp; rides · Shared local trips"
+          data-points="Apollo Pharmacy pickups and fresh sabzi runs on existing trips|Shared car or Porter-style cargo lifts for bulky cartons|Helpful rides when someone is without wheels">
+          <span class="lx-svc-n">03</span>
+          <span class="lx-svc-t">
+            <b>Errands &amp; rides</b>
+            <small><span>A lift or an extra bazaar stop when a neighbour is already heading down the road.</span></small>
+          </span>
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </button>
+
+        <button type="button" role="tab" aria-selected="false" tabindex="-1" class="lx-svc-tab"
+          data-field="glacier"
+          data-flow="Wi-Fi issue|Hauz Khas tech|JioFiber mesh|Back online"
+          data-metric="Digital &amp; devices · Patient 1-on-1"
+          data-points="JioFiber / Airtel mesh Wi-Fi and printer troubleshooting|UPI, DigiLocker, and photo backup guidance for elders|Friendly tech walkthroughs without jargon">
+          <span class="lx-svc-n">04</span>
+          <span class="lx-svc-t">
+            <b>Digital &amp; devices</b>
+            <small><span>Calm setups, router troubleshooting, and patient device help for neighbours.</span></small>
+          </span>
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </button>
+
+        <button type="button" role="tab" aria-selected="false" tabindex="-1" class="lx-svc-tab"
+          data-field="dusk"
+          data-flow="Check-in ask|Trusted neighbour|Evening chai|Street connected"
+          data-metric="Care &amp; connection · Mutual support"
+          data-points="Short pet walks, cat sitting, and elder check-ins|Home-cooked dabba drops after illness or busy weeks|Warm welcomes for families moving into the society">
+          <span class="lx-svc-n">05</span>
+          <span class="lx-svc-t">
+            <b>Care &amp; connection</b>
+            <small><span>Check-ins, pet care, company, and thoughtful mutual aid across households.</span></small>
+          </span>
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </button>
+      </div>
+
+      <div class="lx-svc-panel" role="tabpanel" aria-label="Selected service guild details">
+        <div id="svc-field" class="lx-field lx-svc-img" data-field="ember" data-salt="svc-home" data-live="true" data-track="true">
+          <div id="svc-flow" class="lx-flow">
+            <span class="lx-node"><i></i>Request</span>
+            <span class="lx-wire" style="animation-delay:0s"><b></b></span>
+            <span class="lx-node"><i></i>Bosch drill</span>
+            <span class="lx-wire" style="animation-delay:0.45s"><b></b></span>
+            <span class="lx-node"><i></i>Indiranagar neighbour</span>
+            <span class="lx-wire" style="animation-delay:0.9s"><b></b></span>
+            <span class="lx-node"><i></i>Shelf mounted</span>
+          </div>
+          <span id="svc-metric" class="lx-glass lx-svc-metric">Home &amp; repairs · Avg. 45–90 min</span>
+        </div>
+
+        <ul id="svc-points" class="lx-svc-points">
+          <li><svg class="lx-dots" width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="2.4" r="1.5"/><circle cx="13.6" cy="8" r="1.5"/><circle cx="8" cy="13.6" r="1.5"/><circle cx="2.4" cy="8" r="1.5"/><circle cx="8" cy="8" r="1.1"/></svg><span>Teak shelf mounting, hinge tuning, and flat-pack assembly</span></li>
+          <li><svg class="lx-dots" width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="2.4" r="1.5"/><circle cx="13.6" cy="8" r="1.5"/><circle cx="8" cy="13.6" r="1.5"/><circle cx="2.4" cy="8" r="1.5"/><circle cx="8" cy="8" r="1.1"/></svg><span>Borrow drills and ladders instead of waiting on bookings</span></li>
+          <li><svg class="lx-dots" width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="2.4" r="1.5"/><circle cx="13.6" cy="8" r="1.5"/><circle cx="8" cy="13.6" r="1.5"/><circle cx="2.4" cy="8" r="1.5"/><circle cx="8" cy="8" r="1.1"/></svg><span>Practical DIY help from verified neighbours</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="container lx-section" aria-labelledby="bento-title">
+    <div class="lx-head">
+      <span class="lx-pill">Cooperative architecture</span>
+      <h2 id="bento-title" class="lx-h2">Built for residential societies,<br>not algorithmic gig markups.</h2>
+    </div>
+
+    <div class="bento-grid">
+      <article class="bento-card bento-span-7">
+        <div class="bento-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
+        </div>
+        <h3>RWA &amp; community admin gate</h3>
+        <p>Every new member enters a pending review state until a cooperative administrator approves them at <code>/manage/</code>—keeping service offers and requests restricted to trusted neighbours.</p>
+      </article>
+
+      <article class="bento-card bento-span-5">
+        <div class="bento-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.7-6-10.5a6 6 0 1 1 12 0C18 15.3 12 21 12 21Z"/><circle cx="12" cy="10.5" r="2.2"/></svg>
+        </div>
+        <h3>Locality-only privacy</h3>
+        <p>Profiles display a general area such as “Indiranagar” or “Bandra West”—never your flat number or personal phone in public posts.</p>
+      </article>
+    </div>
+
+    <div class="coop-compare">
+      <article class="bento-card">
+        <span class="lx-pill" style="align-self:flex-start">Why cooperative</span>
+        <h3>Neighborly vs. commercial gig apps</h3>
+        <div>
+          <div class="compare-row"><span>Platform commission</span><strong>0% always</strong></div>
+          <div class="compare-row"><span>Member verification</span><strong>Human society admin</strong></div>
+          <div class="compare-row"><span>Address privacy</span><strong>Locality name only</strong></div>
+          <div class="compare-row"><span>Small favours &amp; tool loans</span><strong>Built-in mutual aid</strong></div>
+        </div>
+      </article>
+      <article class="bento-card">
+        <span class="lx-pill" style="align-self:flex-start">Instant access</span>
+        <h3>Try both Admin &amp; Member portals</h3>
+        <p>Want to inspect the approval queue or post on the live boards right away? Head to Log in and use one-click demo access for <code>demo_admin</code> or <code>maya_oak</code>.</p>
+        <div style="margin-top:auto; padding-top:8px;">
+          <a class="lx-link" href="{% url 'home:login' %}">Open 1-click demo login →</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="container lx-section" id="how-it-works" aria-labelledby="how-title">
+    <div class="lx-head">
+      <span class="lx-pill">How it works</span>
+      <h2 id="how-title" class="lx-h2">From first sign-up to<br>helping on your street.</h2>
+    </div>
+
+    <div class="lx-proc" data-proc-root>
+      <div class="lx-steps">
+        <button type="button" class="lx-step" data-on="true" aria-pressed="true"
+          data-desc="Share your first name, username, and general locality like “Indiranagar” or “Oak Street”. Exact flat numbers are never requested."
+          data-deliverables="Locality area only|No address exposure|Account created in 60s">
+          <span class="lx-step-days">Step 01</span>
+          <b>Create an account</b>
+          <span class="lx-step-bar"><i></i></span>
+        </button>
+
+        <button type="button" class="lx-step" data-on="false" aria-pressed="false"
+          data-desc="New accounts wait in a pending state while a community administrator reviews them at /manage/, keeping boards trusted and local."
+          data-deliverables="Human admin review|Pending guard active|Protected member routes">
+          <span class="lx-step-days">Step 02</span>
+          <b>Wait for approval</b>
+          <span class="lx-step-bar"><i></i></span>
+        </button>
+
+        <button type="button" class="lx-step" data-on="false" aria-pressed="false"
+          data-desc="Once approved, explore service offers by guild or publish a household request for neighbours nearby to see."
+          data-deliverables="Category filters|Offer &amp; request boards|Member dashboard">
+          <span class="lx-step-days">Step 03</span>
+          <b>Browse or post</b>
+          <span class="lx-step-bar"><i></i></span>
+        </button>
+
+        <button type="button" class="lx-step" data-on="false" aria-pressed="false"
+          data-desc="Coordinate directly outside the app, then mark your own request closed with one click so the board stays current."
+          data-deliverables="Owner-only close action|Clean open board|Ongoing mutual aid">
+          <span class="lx-step-days">Step 04</span>
+          <b>Get it done &amp; close</b>
+          <span class="lx-step-bar"><i></i></span>
+        </button>
+      </div>
+
+      <div class="lx-proc-panel">
+        <div class="lx-proc-copy">
+          <span id="proc-num" class="lx-proc-n">01</span>
+          <p id="proc-lead" class="lx-proc-lead">Share your first name, username, and general locality like “Indiranagar” or “Oak Street”. Exact flat numbers are never requested.</p>
+          <ul id="proc-deliverables">
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7.5l3 3 6-7"/></svg>Locality area only</li>
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7.5l3 3 6-7"/></svg>No address exposure</li>
+            <li><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7.5l3 3 6-7"/></svg>Account created in 60s</li>
+          </ul>
+        </div>
+        <div class="lx-timeline">
+          <div class="lx-tl-top">
+            <span>Join</span>
+            <span>Active neighbour</span>
+          </div>
+          <div class="lx-tl" role="presentation" title="Drag along the timeline">
+            <span class="lx-tl-seg" data-on="true" data-done="false" style="left: 0%; width: 25%;"></span>
+            <span class="lx-tl-seg" data-on="false" data-done="false" style="left: 25%; width: 25%;"></span>
+            <span class="lx-tl-seg" data-on="false" data-done="false" style="left: 50%; width: 25%;"></span>
+            <span class="lx-tl-seg" data-on="false" data-done="false" style="left: 75%; width: 25%;"></span>
+          </div>
+          <a class="lx-link" href="{% url 'home:signup' %}">Start with step one →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container lx-section" id="board" aria-labelledby="board-title">
+    <div class="lx-head">
+      <span class="lx-pill">Illustrative neighbourhood board</span>
+      <h2 id="board-title" class="lx-h2">One board.<br>Many ways to <em>help.</em></h2>
+    </div>
+
+    <div class="lx-filters" role="group" aria-label="Filter illustrative listings">
+      <button type="button" data-board-filter="all" aria-pressed="true">All examples</button>
+      <button type="button" data-board-filter="request" aria-pressed="false">Requests</button>
+      <button type="button" data-board-filter="offer" aria-pressed="false">Offers</button>
+    </div>
+
+    <div class="lx-cases">
+      <a href="{% url 'home:signup' %}" class="lx-case" data-board-kind="request">
+        <span class="lx-field lx-case-img" data-field="ember" data-salt="indiranagar-req" data-track="true">
+          <span class="lx-case-tag">Request · Home &amp; repairs</span>
+          <span class="lx-case-logo">Indiranagar, BLR</span>
+        </span>
+        <span class="lx-case-text">
+          <span class="lx-case-sum"><strong>Help mounting a heavy teak bookshelf.</strong> Looking for a second pair of hands with a Bosch drill and spirit level this Saturday morning.</span>
+          <span class="lx-case-foot">
+            <span>Join to view live requests →</span>
+            <span>Illustrative</span>
+          </span>
+        </span>
+      </a>
+
+      <a href="{% url 'home:signup' %}" class="lx-case" data-board-kind="offer">
+        <span class="lx-field lx-case-img" data-field="moss" data-salt="bandra-offer" data-track="true">
+          <span class="lx-case-tag">Offer · Garden &amp; outdoors</span>
+          <span class="lx-case-logo">Bandra West, BOM</span>
+        </span>
+        <span class="lx-case-text">
+          <span class="lx-case-sum"><strong>I can water balcony &amp; terrace plants.</strong> Happy to tend porch pots and tulsi planters nearby while neighbours travel over the weekend.</span>
+          <span class="lx-case-foot">
+            <span>Join to view live offers →</span>
+            <span>Illustrative</span>
+          </span>
+        </span>
+      </a>
+
+      <a href="{% url 'home:signup' %}" class="lx-case" data-board-kind="offer">
+        <span class="lx-field lx-case-img" data-field="glacier" data-salt="hauzkhas-offer" data-track="true">
+          <span class="lx-case-tag">Offer · Digital &amp; devices</span>
+          <span class="lx-case-logo">Hauz Khas, DEL</span>
+        </span>
+        <span class="lx-case-text">
+          <span class="lx-case-sum"><strong>JioFiber mesh &amp; printer setup help.</strong> Available weekday evenings for calm 30-minute router placement, UPI safety, and scanner fixes.</span>
+          <span class="lx-case-foot">
+            <span>Join to view live offers →</span>
+            <span>Illustrative</span>
+          </span>
+        </span>
+      </a>
+
+      <a href="{% url 'home:signup' %}" class="lx-case" data-board-kind="request">
+        <span class="lx-field lx-case-img" data-field="copper" data-salt="pune-req" data-track="true">
+          <span class="lx-case-tag">Request · Errands &amp; rides</span>
+          <span class="lx-case-logo">Koregaon Park, PNQ</span>
+        </span>
+        <span class="lx-case-text">
+          <span class="lx-case-sum"><strong>Apollo Pharmacy pickup Thursday evening.</strong> Recovering from a sprained ankle—grateful if anyone is passing Lane 6 on their way home.</span>
+          <span class="lx-case-foot">
+            <span>Join to view live requests →</span>
+            <span>Illustrative</span>
+          </span>
+        </span>
+      </a>
+    </div>
+  </section>
+
+  <section class="container lx-section" aria-label="Neighbour stories">
+    <div class="lx-quote" data-quote-root>
+      <svg class="lx-dots" width="18" height="18" viewBox="0 0 16 16" aria-hidden="true">
+        <circle cx="8" cy="2.4" r="1.5"/><circle cx="13.6" cy="8" r="1.5"/><circle cx="8" cy="13.6" r="1.5"/><circle cx="2.4" cy="8" r="1.5"/><circle cx="8" cy="8" r="1.1"/>
+      </svg>
+      <blockquote id="quote-text">“Neighborly saved me from booking a full Urban Company slot just to mount two teak bookshelves. My neighbour in Indiranagar brought his drill and asked only for filter coffee.”</blockquote>
+      <div class="lx-quote-by">
+        <span id="quote-avatar" class="lx-avatar" style="background:#f6bd99">AI</span>
+        <span>
+          <b id="quote-name">Ananya Iyer</b>
+          <small id="quote-role">Member · Indiranagar, Bengaluru</small>
+        </span>
+      </div>
+      <div class="lx-quote-nav">
+        <button id="quote-prev" type="button" class="lx-round" aria-label="Previous story">←</button>
+        <span class="lx-dots-row" aria-hidden="true">
+          <button type="button" data-on="true" tabindex="-1"></button>
+          <button type="button" data-on="false" tabindex="-1"></button>
+          <button type="button" data-on="false" tabindex="-1"></button>
+        </span>
+        <button id="quote-next" type="button" class="lx-round" aria-label="Next story">→</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="container lx-section" id="faq" aria-labelledby="faq-title">
+    <div class="lx-head">
+      <span class="lx-pill">FAQ</span>
+      <h2 id="faq-title" class="lx-h2">Questions, answered.</h2>
+    </div>
+
+    <div class="lx-faq">
+      <div class="lx-faq-item" data-on="true">
+        <h3><button type="button" aria-expanded="true"><span>Why does an administrator approve new accounts?</span><i aria-hidden="true"></i></button></h3>
+        <div class="lx-faq-a"><div><p>Neighborly is built for real residential blocks and societies rather than open internet traffic. Every sign-up goes into a review queue at <code>/manage/</code> so a community coordinator confirms members before service boards open.</p></div></div>
+      </div>
+      <div class="lx-faq-item" data-on="false">
+        <h3><button type="button" aria-expanded="false"><span>Do I have to share my full home address?</span><i aria-hidden="true"></i></button></h3>
+        <div class="lx-faq-a"><div><p>Never. Registration asks only for a general locality—like “Indiranagar” or “Oak Street”—so neighbours know what area you’re in without exposing flat or house numbers.</p></div></div>
+      </div>
+      <div class="lx-faq-item" data-on="false">
+        <h3><button type="button" aria-expanded="false"><span>How does Neighborly compare to Urban Company or Porter?</span><i aria-hidden="true"></i></button></h3>
+        <div class="lx-faq-a"><div><p>Commercial gig apps are great for full-scale professional bookings, while Neighborly covers everyday neighbour-to-neighbour mutual aid—borrowing a tool, watering plants, or quick errands—with zero platform commissions.</p></div></div>
+      </div>
+      <div class="lx-faq-item" data-on="false">
+        <h3><button type="button" aria-expanded="false"><span>Can I both offer skills and post help requests?</span><i aria-hidden="true"></i></button></h3>
+        <div class="lx-faq-a"><div><p>Yes. Once your account is approved, your member dashboard lets you publish Service Offers in any of the five guilds and post or close your own Service Requests.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container lx-cta-wrap" aria-labelledby="final-title">
+    <div class="lx-field lx-cta" data-field="ember" data-salt="cta-final" data-live="true" data-track="true">
+      <div class="lx-cta-in">
+        <h2 id="final-title">Put a little more good on your street.</h2>
+        <p>Join Neighborly to ask for practical household help or share what you know with verified neighbours nearby.</p>
+        <a class="lx-btn lx-btn-light" href="{% url 'home:signup' %}">Join Neighborly</a>
+        <small>Free cooperative membership · Admin-verified neighbourhood access</small>
+      </div>
+    </div>
+  </section>
+{% endblock %}

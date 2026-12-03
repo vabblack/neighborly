@@ -1,0 +1,81 @@
+{% extends "home/base.html" %}
+{% block title %}Join{% endblock %}
+{% block content %}
+<section class="container auth-layout">
+  <div class="auth-intro">
+    <span class="lx-pill">Cooperative onboarding</span>
+    <h1>Join your<br><em>neighborhood.</em></h1>
+    <p>Create a member account to ask for household help or offer a skill. An administrator reviews every new account before the service boards unlock.</p>
+
+    <div class="lx-field auth-visual-card" data-field="ember" data-salt="join-banner" data-live="true" data-track="true">
+      <span class="lx-pill" style="background: rgba(12,15,19,0.55); color: #fff; border-color: rgba(255,255,255,0.16);">Street-safe · General area only</span>
+      <div class="auth-visual-steps">
+        <div class="auth-step-chip"><span>STEP 01</span><strong>Create your account</strong></div>
+        <div class="auth-step-chip"><span>STEP 02</span><strong>Administrator review</strong></div>
+        <div class="auth-step-chip"><span>STEP 03</span><strong>Browse offers &amp; post requests</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="form-panel border-beam">
+    <div class="form-panel-head">
+      <div>
+        <h2>Create your account</h2>
+        <p class="form-panel-sub">Share a general neighborhood name—never your full street address.</p>
+      </div>
+      <span class="lx-pill">Free</span>
+    </div>
+
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {% if form.non_field_errors %}<div class="form-errors" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+
+      <div class="field-grid-2">
+        <div class="field">
+          <label for="{{ form.first_name.id_for_label }}">{{ form.first_name.label }}</label>
+          {{ form.first_name }}
+          {% for error in form.first_name.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+        </div>
+        <div class="field">
+          <label for="{{ form.username.id_for_label }}">{{ form.username.label }}</label>
+          {{ form.username }}
+          {% for error in form.username.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+        </div>
+      </div>
+
+      <div class="field-grid-2">
+        <div class="field">
+          <label for="{{ form.email.id_for_label }}">{{ form.email.label }}</label>
+          {{ form.email }}
+          {% for error in form.email.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+        </div>
+        <div class="field">
+          <label for="{{ form.neighborhood.id_for_label }}">{{ form.neighborhood.label }}</label>
+          {{ form.neighborhood }}
+          {% if form.neighborhood.help_text %}<small class="field-help">{{ form.neighborhood.help_text }}</small>{% endif %}
+          {% for error in form.neighborhood.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+        </div>
+      </div>
+
+      <div class="field-grid-2">
+        <div class="field">
+          <label for="{{ form.password1.id_for_label }}">{{ form.password1.label }}</label>
+          {{ form.password1 }}
+          {% for error in form.password1.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+        </div>
+        <div class="field">
+          <label for="{{ form.password2.id_for_label }}">{{ form.password2.label }}</label>
+          {{ form.password2 }}
+          {% for error in form.password2.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+        </div>
+      </div>
+      {% if form.password1.help_text %}
+        <div class="password-rules">{{ form.password1.help_text|safe }}</div>
+      {% endif %}
+
+      <button class="lx-btn form-submit" type="submit">Create account →</button>
+    </form>
+    <p class="form-after">Already a member? <a href="{% url 'home:login' %}">Log in</a></p>
+  </div>
+</section>
+{% endblock %}

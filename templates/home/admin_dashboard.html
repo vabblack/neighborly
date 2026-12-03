@@ -1,0 +1,47 @@
+{% extends "home/base.html" %}
+{% block title %}Member review{% endblock %}
+{% block content %}
+<section class="container">
+  <div class="lx-field portal-banner border-beam" data-field="dusk" data-salt="admin-review" data-live="true" data-track="true">
+    <div>
+      <span class="lx-pill" style="background: rgba(12,15,19,0.58); color:#fff; border-color: rgba(255,255,255,0.18);">Administrator moderation</span>
+      <h1>Review new<br><em>members.</em></h1>
+      <p>Neighborly’s admin area keeps the cooperative board member-only. Review each pending account below and approve it when ready.</p>
+    </div>
+    <a class="lx-btn lx-btn-light" href="{% url 'admin:index' %}">Open Django admin ↗</a>
+  </div>
+
+  <div class="admin-stats" style="margin-bottom: 32px;">
+    <div class="admin-stat-box border-beam"><strong>{{ pending_members|length }}</strong>awaiting review</div>
+    <div class="admin-stat-box"><strong>{{ approved_count }}</strong>approved members</div>
+    <div class="admin-stat-box"><strong>{{ request_count }}</strong>open requests</div>
+  </div>
+</section>
+
+<section class="container listing-section">
+  <div class="section-title-row">
+    <h2>Pending members</h2>
+    <span class="lx-pill">Queue</span>
+  </div>
+  <div class="approval-list">
+    {% for profile in pending_members %}
+      <article class="approval-row">
+        <div>
+          <h3>{{ profile.user.first_name|default:profile.user.username }}</h3>
+          <p>@{{ profile.user.username }} · {{ profile.neighborhood }}</p>
+          <small>{{ profile.user.email }} · Joined {{ profile.joined_at|date:"M j, Y" }}</small>
+        </div>
+        <form method="post" action="{% url 'home:approve_member' profile.pk %}">
+          {% csrf_token %}
+          <button class="lx-btn" type="submit">Approve ✓</button>
+        </form>
+      </article>
+    {% empty %}
+      <div class="empty-state">
+        <h3>All caught up.</h3>
+        <p>New member accounts will appear here for review.</p>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends "home/base.html" %}
+{% block title %}{{ page_title }}{% endblock %}
+{% block content %}
+<section class="container form-page">
+  <div class="form-page-intro">
+    <a class="back-link" href="{% url 'home:dashboard' %}">← Back to dashboard</a>
+    <div><span class="lx-pill">Publish to board</span></div>
+    <h1>{{ page_title }}.</h1>
+    <p>{{ intro }}</p>
+    <div class="lx-field auth-visual-card" data-field="moss" data-salt="form-banner" data-live="true" data-track="true">
+      <span class="lx-pill" style="background: rgba(12,15,19,0.56); color: #fff; border-color: rgba(255,255,255,0.16);">Neighbor-only visibility</span>
+      <div class="auth-visual-steps">
+        <div class="auth-step-chip"><span>PRIVACY</span><strong>Keep phone numbers &amp; street numbers out</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="form-panel border-beam">
+    <div class="form-panel-head">
+      <div>
+        <h2>{{ page_title }}</h2>
+        <p class="form-panel-sub">Visible only to approved neighbors on the cooperative board.</p>
+      </div>
+      <span class="lx-pill">Guild post</span>
+    </div>
+
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {% if form.non_field_errors %}<div class="form-errors" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+
+      <div class="field-grid-2">
+        <div class="field">
+          <label for="{{ form.title.id_for_label }}">{{ form.title.label }}</label>
+          {{ form.title }}
+          {% for error in form.title.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+        </div>
+        <div class="field">
+          <label for="{{ form.category.id_for_label }}">{{ form.category.label }}</label>
+          {{ form.category }}
+          {% for error in form.category.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="{{ form.description.id_for_label }}">{{ form.description.label }}</label>
+        {{ form.description }}
+        {% for error in form.description.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+      </div>
+
+      <button class="lx-btn form-submit" type="submit">{{ submit_label }} →</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

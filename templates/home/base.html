@@ -1,0 +1,184 @@
+{% load static %}
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0c0e11">
+  <title>{% block title %}Neighborly{% endblock %} — Neighborly</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Host+Grotesk:wght@600;700&family=JetBrains+Mono:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'home/css/site.css' %}">
+  <link rel="stylesheet" href="{% static 'home/css/app.css' %}">
+  <script src="{% static 'home/js/site.js' %}" defer></script>
+  <script src="{% static 'home/js/prism.js' %}" defer></script>
+  <script src="{% static 'home/js/fluid-type.js' %}" defer></script>
+  <script src="{% static 'home/js/kinetic-grid.js' %}" defer></script>
+</head>
+<body>
+  <canvas id="kinetic-grid-canvas" class="kinetic-grid-canvas" aria-hidden="true"></canvas>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="lx-nav" data-open="false">
+    <div class="container nav-wrap">
+      <a class="lx-brand" href="{% url 'home:index' %}" aria-label="Neighborly home">
+        <svg class="lx-dots" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+          <circle cx="8" cy="2.4" r="1.5"/>
+          <circle cx="13.6" cy="8" r="1.5"/>
+          <circle cx="8" cy="13.6" r="1.5"/>
+          <circle cx="2.4" cy="8" r="1.5"/>
+          <circle cx="8" cy="8" r="1.1"/>
+        </svg>
+        <span>neighborly</span>
+      </a>
+
+      <nav class="lx-links" aria-label="Primary">
+        {% if user.is_authenticated %}
+          {% if user.is_staff %}
+            <a href="{% url 'home:admin_dashboard' %}">Review members</a>
+            <a href="{% url 'admin:index' %}">Django admin</a>
+          {% elif user.member_profile.is_approved %}
+            <a href="{% url 'home:dashboard' %}">Dashboard</a>
+            <a href="{% url 'home:services' %}">Service offers</a>
+            <a href="{% url 'home:requests' %}">Requests</a>
+          {% else %}
+            <a href="{% url 'home:pending' %}">Approval status</a>
+          {% endif %}
+        {% else %}
+          <a href="{% url 'home:index' %}#services">Services</a>
+          <a href="{% url 'home:index' %}#how-it-works">How it works</a>
+          <a href="{% url 'home:index' %}#board">Board</a>
+          <a href="{% url 'home:login' %}">Log in</a>
+        {% endif %}
+      </nav>
+
+      <div class="lx-nav-end">
+        <button class="cmd-trigger" type="button" data-open-finder aria-haspopup="dialog">
+          <span>Quick jump</span>
+          <kbd>Ctrl K</kbd>
+        </button>
+        {% if user.is_authenticated %}
+          <form class="nav-logout" method="post" action="{% url 'home:logout' %}">
+            {% csrf_token %}
+            <button type="submit">Log out</button>
+          </form>
+        {% else %}
+          <a class="lx-btn lx-btn-sm" href="{% url 'home:signup' %}">Join Neighborly</a>
+        {% endif %}
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open navigation">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="container lx-drawer" id="mobile-drawer" aria-label="Mobile">
+      {% if user.is_authenticated %}
+        {% if user.is_staff %}
+          <a href="{% url 'home:admin_dashboard' %}">Review members</a>
+          <a href="{% url 'admin:index' %}">Django admin</a>
+        {% elif user.member_profile.is_approved %}
+          <a href="{% url 'home:dashboard' %}">Dashboard</a>
+          <a href="{% url 'home:services' %}">Service offers</a>
+          <a href="{% url 'home:requests' %}">Requests</a>
+        {% else %}
+          <a href="{% url 'home:pending' %}">Approval status</a>
+        {% endif %}
+        <form class="nav-logout" method="post" action="{% url 'home:logout' %}" style="margin-top: 10px;">
+          {% csrf_token %}
+          <button type="submit" style="width: 100%;">Log out</button>
+        </form>
+      {% else %}
+        <a href="{% url 'home:index' %}#services">Services</a>
+        <a href="{% url 'home:index' %}#how-it-works">How it works</a>
+        <a href="{% url 'home:index' %}#board">Board</a>
+        <a href="{% url 'home:login' %}">Log in</a>
+        <a class="lx-btn" href="{% url 'home:signup' %}">Join Neighborly</a>
+      {% endif %}
+    </nav>
+  </header>
+
+  <main id="main" class="app-main">
+    {% if messages %}
+      <div class="container message-stack" role="status">
+        {% for message in messages %}
+          <p class="notice"><span aria-hidden="true">✓</span><span>{{ message }}</span></p>
+        {% endfor %}
+      </div>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="container lx-footer">
+    <div class="lx-foot-top">
+      <div class="lx-foot-brand">
+        <a class="lx-brand" href="{% url 'home:index' %}">
+          <svg class="lx-dots" width="15" height="15" viewBox="0 0 16 16" aria-hidden="true">
+            <circle cx="8" cy="2.4" r="1.5"/><circle cx="13.6" cy="8" r="1.5"/><circle cx="8" cy="13.6" r="1.5"/><circle cx="2.4" cy="8" r="1.5"/><circle cx="8" cy="8" r="1.1"/>
+          </svg>
+          <span>neighborly</span>
+        </a>
+        <p>Cooperative gig services platform.<br>Household &amp; community mutual aid.</p>
+      </div>
+      <nav class="lx-foot-col" aria-label="Platform">
+        <p>Platform</p>
+        <a href="{% url 'home:index' %}">Home</a>
+        <a href="{% url 'home:index' %}#services">Service guilds</a>
+        <a href="{% url 'home:index' %}#how-it-works">How it works</a>
+        <a href="{% url 'home:index' %}#faq">FAQ</a>
+      </nav>
+      <nav class="lx-foot-col" aria-label="Member boards">
+        <p>Community</p>
+        <a href="{% url 'home:index' %}#board">Example board</a>
+        <a href="{% url 'home:services' %}">Service offers</a>
+        <a href="{% url 'home:requests' %}">Open requests</a>
+      </nav>
+      <nav class="lx-foot-col" aria-label="Account">
+        <p>Account</p>
+        <a href="{% url 'home:signup' %}">Join Neighborly</a>
+        <a href="{% url 'home:login' %}">Log in</a>
+        <a href="{% url 'home:admin_dashboard' %}">Admin review</a>
+      </nav>
+    </div>
+    <div class="lx-foot-bottom">
+      <span>© {% now "Y" %} Neighborly Cooperative · Household &amp; Community Services</span>
+      <button id="theme-toggle" type="button" class="lx-theme" aria-label="Switch to light theme">
+        <i data-theme-opt="light" data-on="false">Light</i>
+        <i data-theme-opt="dark" data-on="true">Dark</i>
+      </button>
+    </div>
+  </footer>
+
+  <dialog id="quick-finder-dialog" class="glass-dialog" closedby="any" aria-labelledby="finder-dialog-title">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <h1 id="finder-dialog-title">Quick jump</h1>
+        <form method="dialog">
+          <button class="dialog-close" type="submit" aria-label="Close quick navigation">✕</button>
+        </form>
+      </div>
+      <label class="visually-hidden" for="finder-search-input">Filter destinations</label>
+      <input id="finder-search-input" class="dialog-search" type="search" placeholder="Filter pages, guilds, or actions..." autofocus>
+      <ul class="dialog-results">
+        <li data-finder-item><a class="dialog-result-link" href="{% url 'home:index' %}"><strong>Landing overview &amp; prism</strong><span>HOME</span></a></li>
+        <li data-finder-item><a class="dialog-result-link" href="{% url 'home:index' %}#services"><strong>Cooperative service guilds</strong><span>GUILDS</span></a></li>
+        <li data-finder-item><a class="dialog-result-link" href="{% url 'home:index' %}#board"><strong>Illustrative neighborhood board</strong><span>BOARD</span></a></li>
+        {% if user.is_authenticated and user.member_profile.is_approved %}
+          <li data-finder-item><a class="dialog-result-link" href="{% url 'home:dashboard' %}"><strong>Member dashboard</strong><span>PORTAL</span></a></li>
+          <li data-finder-item><a class="dialog-result-link" href="{% url 'home:services' %}"><strong>Browse service offers</strong><span>OFFERS</span></a></li>
+          <li data-finder-item><a class="dialog-result-link" href="{% url 'home:offer_create' %}"><strong>Publish a service offer</strong><span>CREATE</span></a></li>
+          <li data-finder-item><a class="dialog-result-link" href="{% url 'home:requests' %}"><strong>Browse community requests</strong><span>REQUESTS</span></a></li>
+          <li data-finder-item><a class="dialog-result-link" href="{% url 'home:request_create' %}"><strong>Post a help request</strong><span>CREATE</span></a></li>
+        {% elif user.is_authenticated and user.is_staff %}
+          <li data-finder-item><a class="dialog-result-link" href="{% url 'home:admin_dashboard' %}"><strong>Review pending members</strong><span>ADMIN</span></a></li>
+        {% else %}
+          <li data-finder-item><a class="dialog-result-link" href="{% url 'home:signup' %}"><strong>Create a member account</strong><span>JOIN</span></a></li>
+          <li data-finder-item><a class="dialog-result-link" href="{% url 'home:login' %}"><strong>Member log in</strong><span>AUTH</span></a></li>
+        {% endif %}
+      </ul>
+      <p id="finder-empty" class="dialog-empty" hidden>No matching routes found. Try "guilds", "offers", or "join".</p>
+    </div>
+  </dialog>
+</body>
+</html>

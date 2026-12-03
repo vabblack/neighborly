@@ -1,0 +1,53 @@
+{% extends "home/base.html" %}
+{% block title %}Service offers{% endblock %}
+{% block content %}
+<section class="container">
+  <div class="lx-field portal-banner border-beam" data-field="moss" data-salt="services-board" data-live="true" data-track="true">
+    <div>
+      <span class="lx-pill" style="background: rgba(12,15,19,0.58); color:#fff; border-color: rgba(255,255,255,0.18);">Cooperative skill offers</span>
+      <h1>Service <em>offers.</em></h1>
+      <p>Browse household and community help approved members have offered. Filter by guild or search by keyword.</p>
+    </div>
+    <a class="lx-btn lx-btn-light" href="{% url 'home:offer_create' %}">Post an offer →</a>
+  </div>
+</section>
+
+<section class="container listing-section" style="padding-top: 12px;">
+  <div class="board-toolbar">
+    <div class="filter-links" aria-label="Filter offers by category">
+      <a href="{% url 'home:services' %}" {% if not selected_category %}aria-current="page"{% endif %}>All offers</a>
+      {% for value,label in categories %}
+        <a href="?category={{ value }}" {% if selected_category == value %}aria-current="page"{% endif %}>{{ label }}</a>
+      {% endfor %}
+    </div>
+    <label class="visually-hidden" for="offers-search">Filter offers by keyword</label>
+    <input id="offers-search" class="board-search-input" type="search" placeholder="Search offers or locality..." data-board-search>
+  </div>
+
+  <div class="entry-list">
+    {% for offer in offerings %}
+      <article class="entry">
+        <div class="entry-top">
+          <span class="entry-category">{{ offer.get_category_display }}</span>
+          <span class="entry-date">{{ offer.created_at|date:"M j, Y" }}</span>
+        </div>
+        <h2>{{ offer.title }}</h2>
+        <p>{{ offer.description|linebreaksbr }}</p>
+        <div class="entry-bottom">
+          <span>Offered by {{ offer.provider.first_name|default:offer.provider.username }} · {{ offer.provider.member_profile.neighborhood }}</span>
+        </div>
+      </article>
+    {% empty %}
+      <div class="empty-state">
+        <h2>No offers here yet.</h2>
+        <p>Choose another category or be the first neighbour to share a skill in this guild.</p>
+        <a class="text-link" href="{% url 'home:offer_create' %}">Offer a hand →</a>
+      </div>
+    {% endfor %}
+    <div id="board-search-empty" class="empty-state" hidden>
+      <h2>No matching offers.</h2>
+      <p>Try a different keyword or clear the search box.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}
